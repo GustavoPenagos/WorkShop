@@ -1,0 +1,19 @@
+.tamano-fijo {
+    width: 400px;
+    height: 450px;
+    border-color: black;
+    border: solid;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    overflow: hidden;
+    padding: 50px;
+    align-items: center;
+    text-align: center;
+}
+
+input {
+    width: 300px;
+    padding: 5px;
+}
