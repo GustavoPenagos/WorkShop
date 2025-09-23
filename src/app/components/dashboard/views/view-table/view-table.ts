@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ClienteModel } from '../../../../models/ClienteBase';
+import { GetService } from '../../../../services/get.service';
+import { ClienteModel } from '../../../../models/ClienteModel';
 
 @Component({
   selector: 'app-view-table',
@@ -8,20 +9,25 @@ import { ClienteModel } from '../../../../models/ClienteBase';
   styleUrl: './view-table.css'
 })
 export class ViewTable implements OnInit{
-  clienteModel: ClienteModel[] = [];
-  currentUrl: string = '';
+  currentUrl!: string;
+  errorMessage!: string
+  clientList: ClienteModel[] = []
+
+
+  constructor(private getService:GetService){}
 
   ngOnInit(): void {
-      this.clienteModel= [
-      {
-        nombres:'prueba',
-        apellidos:'prueba',
-        celular:'321',
-        correo:'prueba',
-        documento:'1235241',
-        presupuestoMaximo:'10000'
+      const response = this.getService.GetClient().subscribe({
+      next: (data) => {
+        console.log(data.body.result);
+        this.clientList = data.body.result;
+        console.log(this.clientList);
+      },
+      error: (error) => {
+        this.errorMessage = error.error?.message || 'Error al conectar con el servidor';
+        console.error('Error en login:', this.errorMessage);
       }
-    ]
+    });
   }
   
 

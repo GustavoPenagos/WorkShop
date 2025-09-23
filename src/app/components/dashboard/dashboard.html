@@ -14,14 +14,14 @@
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Registro de venta
+            Registros
           </a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(2)">Agendar Cita del servicio</a></li>
-            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(3)">Repuesto</a></li>
-            <li class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(4)">Evaluacion</li>
-            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(5)">Fotos del vehiculo</a></li>
-            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(6)">Repuestos de evaluacion</a></li>
+            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(2)">Mecanico</a></li>
+            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(3)">Cita</a></li>
+            <li class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(4)">Repuestos</li>
+            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(5)">Evaluacion</a></li>
+            <li><a class="dropdown-item" [style.cursor]="'pointer'" (click)="changeViewTable(6)"></a></li>
           </ul>
         </li>
         <li class="nav-item">
@@ -43,19 +43,19 @@
     <app-view-table></app-view-table>
   }
   @case (2) {
-    <app-register-mecan></app-register-mecan>
+    <app-mechanic-register></app-mechanic-register>
   }
   @case (3) {
-    <app-repuesto></app-repuesto>
+    <app-register-cita></app-register-cita>
   }
   @case (4) {
-    <app-evaluacion></app-evaluacion>
+    <app-register-repuesto></app-register-repuesto>
   }
   @case (5) {
-    <app-fotos-vehiculo></app-fotos-vehiculo>
+    <app-register-evaluacion></app-register-evaluacion>
   }
   @case (6) {
-    <app-repuesto-evaluacion></app-repuesto-evaluacion>
+    
   }
   @case (7) {
     

@@ -51,95 +51,8 @@
 
                 <label>Color</label>
                 <input class="form-control" type="text" formControlName="color" class="form-control" />
-
-                <label>Año</label>
-                <input class="form-control" type="text" formControlName="año" class="form-control"
-                    (keypress)="soloNumeros($event)" />
             </div>
             }
-            <!-- @if(slide == 4){
-            <h1>Datos del mecanico</h1>
-            <div formGroupName="mecanico" class="tamano-fijo">
-                <label>Nombres</label>
-                <input class="form-control" type="text" formControlName="nombre" class="form-control" />
-
-                <label>Apellidos</label>
-                <input class="form-control" type="text" formControlName="apellidos" class="form-control" />
-
-                <label>Especialidad</label>
-                <input class="form-control" type="text" formControlName="especialidad" class="form-control" />
-
-                <label>Estado</label>
-                <select class="form-select form-select-sm" aria-label=".form-select-sm example"
-                    formControlName="estado">
-                    @for(item of estado; track $index){
-                    <option value={{$index}}>{{item}}</option>
-                    }
-                </select>
-            </div>
-            } -->
-            @if(slide == 4){
-            <h1>Datos de la cita</h1>
-            <div formGroupName="citaServicio" class="tamano-fijo">
-                <label>fecha a Programar</label>
-                <input class="form-control" type="datetime-local" formControlName="fechaProgramada"
-                    class="form-control" />
-
-                <label>Estado</label>
-                <select class="form-select form-select-sm" aria-label=".form-select-sm example"
-                    formControlName="estado">
-                    @for(item of estado; track $index){
-                    <option value={{$index}}>{{item}}</option>
-                    }
-                </select>
-            </div>
-            }
-            <!-- @if(slide == 6){
-            <h1>Datos del vehiculo</h1>
-            <div formGroupName="evaluacion" class="tamano-fijo">
-                <label>Evaluacion</label>
-                <input class="form-control" type="text" formControlName="descripcionDanios" class="form-control" />
-
-                <label>Tiempo estimado en horas</label>
-                <input class="form-control" type="text" formControlName="tiempoEstimado" class="form-control"
-                    (keypress)="soloNumeros($event)" />
-
-                <label>Costo de mano de obra</label>
-                <input class="form-control" type="text" formControlName="costoManoObra" class="form-control"
-                    (keypress)="soloNumeros($event)" />
-            </div>
-            }
-            @if(slide == 7){
-            <h1>Fotos del vehiculo</h1>
-            <div formGroupName="fotografiaVehiculo" class="tamano-fijo">
-                <label>Descripcion de los daños</label>
-                <input class="form-control" type="file" formControlName="foto" class="form-control"
-                    (change)="cargarImagen($event)" accept="image/*" />
-            </div>
-            }
-            @if(slide == 8){
-            <h1>Datos del respuesto</h1>
-            <div formGroupName="repuesto" class="tamano-fijo">
-                <label>Nombre repuesto</label>
-                <input class="form-control" type="text" formControlName="nombre" class="form-control" />
-
-                <label>Precio unidad repuesto</label>
-                <input class="form-control" type="text" formControlName="precioUnitario" class="form-control"
-                    (keypress)="soloNumeros($event)" />
-            </div>
-            }
-            @if(slide == 9){
-            <h1>Repuesto de evaluacion</h1>
-            <div formGroupName="repuestoEvaluacion" class="tamano-fijo">
-                <label>Nombre repuesto</label>
-                <input class="form-control" type="text" formControlName="cantidad" class="form-control"
-                    (keypress)="soloNumeros($event)" />
-
-                <label>Precio unidad repuesto</label>
-                <input class="form-control" type="text" formControlName="cambioAdicional" class="form-control" />
-            </div>
-            } -->
-
             <br />
             <button class="btn btn-primary align-items-center" style="width: 400px;" type="submit"
                 [disabled]="formClienteBase.invalid">Enviar</button>
@@ -150,6 +63,6 @@
     @if(slide > 1){
     <button class="btn btn-secondary" (click)="prevForm()">Atrás</button>
     }
-    @if(slide < 4){ <button class="btn btn-primary" (click)="nextForm()">Siguiente</button>
+    @if(slide < 3){ <button class="btn btn-primary" (click)="nextForm()">Siguiente</button>
         }
 </div>

@@ -1,0 +1,70 @@
+<form [formGroup]="formEvaluacionBase" (ngSubmit)="enviarDatos()">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <h1>Manipulacion de evaluacion</h1>
+            <label>Placa</label>
+            <select class="form-select form-select-sm" aria-label=".form-select-sm example" formControlName="placa">
+                @for(item of plca; track $index){
+                <option value={{item.placa}}>{{item.placa}}</option>
+                }
+            </select>
+            <label>Mecanico</label>
+            <select class="form-select form-select-sm" aria-label=".form-select-sm example"
+                formControlName="mecanicoID">
+                @for(item of mecanico; track $index){
+                <option value={{item.documento}}>{{item.nombre + item.apellidos}}</option>
+                }
+            </select>
+            <label>Cita del servicio</label>
+            <select class="form-select form-select-sm" aria-label=".form-select-sm example" formControlName="citaId">
+                @for(item of citaServicio; track $index){
+                <option value={{item.citaId}}>{{item.citaId}}</option>
+                }
+            </select>
+            <hr/>
+            @if(slide == 1){
+            <h1>Evaluacion</h1>
+            <div formGroupName="evaluacion" class="tamano-fijo">
+                <label>Descripcion daños</label>
+                <input class="form-control" type="text" formControlName="descripcionDanios" class="form-control" />
+
+                <label>Tiempo estimado (horas)</label>
+                <input class="form-control" type="text" formControlName="tiempoEstimado" class="form-control"
+                    (keypress)="soloNumeros($event)" />
+
+                <label>Costo de mano de obra</label>
+                <input class="form-control" type="text" formControlName="costoManoObra" class="form-control"
+                    (keypress)="soloNumeros($event)" />
+            </div>
+            }
+            @if(slide == 2){
+            <h1>Repuesto de evaluacion</h1>
+            <div formGroupName="repuestoEvaluacion" class="tamano-fijo">
+                <label>Nombre repuesto</label>
+                <input class="form-control" type="text" formControlName="cantidad" class="form-control" 
+                (keypress)="soloNumeros($event)"/>
+                <label>Precio unidad repuesto</label>
+                <input class="form-control" type="text" formControlName="cambioAdicional" class="form-control" />
+            </div>
+            }
+            @if(slide == 3){
+            <h1>Fotos del vehiculo</h1>
+            <div formGroupName="fotografiaVehiculo" class="tamano-fijo">
+                <label>Foto del vehiculo</label>
+                <input class="form-control" type="file" formControlName="foto" class="form-control" formControlName="foto"
+                    (change)="cargarImagen($event)" accept="image/*" />
+            </div>
+            }
+            <br />
+            <button class="btn btn-primary align-items-center" style="width: 400px;" type="submit"
+                [disabled]="formEvaluacionBase.invalid">Enviar</button>
+        </div>
+    </div>
+</form>
+<div class="d-flex justify-content-center gap-2 mt-4">
+    @if(slide > 1){
+    <button class="btn btn-secondary" (click)="prevForm()">Atrás</button>
+    }
+    @if(slide < 3){ <button class="btn btn-primary" (click)="nextForm()">Siguiente</button>
+        }
+</div>

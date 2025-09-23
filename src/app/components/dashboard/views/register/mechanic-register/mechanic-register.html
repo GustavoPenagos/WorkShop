@@ -1,9 +1,11 @@
-<form [formGroup]="formMecanico" (ngSubmit)="registerMV()">
+<form [formGroup]="formMecanicoBase" (ngSubmit)="enviarDatos()">
     <div class="row justify-content-center">
         <div class="col-md-4">
-            
-            <h1>Informacion de cita</h1>
-            <div formGroupName="mecanico" class="tamano-fijo">
+            <h1>Datos del mecanico</h1>
+            <div class="tamano-fijo">
+                <label>Numero de documento</label>
+                <input class="form-control" type="text" formControlName="documento" class="form-control" />
+
                 <label>Nombres</label>
                 <input class="form-control" type="text" formControlName="nombre" class="form-control" />
 
@@ -20,15 +22,10 @@
                     <option value={{$index}}>{{item}}</option>
                     }
                 </select>
-                <select class="form-select form-select-sm" aria-label=".form-select-sm example" formControlName="vehiculo">
-                    @for(item of placa; track $index){
-                    <option value={{item}}>{{item}}</option>
-                    }
-                </select>
             </div>
             <br />
             <button class="btn btn-primary align-items-center" style="width: 400px;" type="submit"
-                [disabled]="formMecanico.invalid">Enviar</button>
+                [disabled]="formMecanicoBase.invalid">Enviar</button>
         </div>
     </div>
 </form>

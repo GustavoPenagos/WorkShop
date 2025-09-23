@@ -4,7 +4,7 @@ import { RegisterService } from "../../services/register.service";
 import { Router } from "@angular/router";
 
 //Client.Model.ts
-import { ClienteBase } from "../../models/ClienteBase";
+import { ClienteModel } from "../../models/ClienteModel";
 
 @Component({
     selector: 'app-register',
@@ -17,7 +17,7 @@ export class Regiter implements OnInit {
     estado: string[] = ["Inactivo", "Activo"];
     slide: number = 0;
     formClienteBase!: FormGroup;
-    clienteBase: ClienteBase | null = null;
+    clienteBase: ClienteModel | null = null;
     errorMessage: string = "";
 
     ngOnInit(): void {
@@ -48,21 +48,36 @@ export class Regiter implements OnInit {
                 marca: ['', Validators.required],
                 modelo: ['', Validators.required],
                 color: ['', Validators.required],
-                año: ['', Validators.required]
-            }),
-            citaServicio: this.fb.group({
-                fechaSolicitud: [fechaActual.toLocaleDateString(), Validators.required],
-                fechaProgramada: ['', Validators.required],
-                estado: [0]
             })
         });
     }
     enviarDatos() {
         this.errorMessage = "";
         if (this.formClienteBase.valid) {
+            console.log(this.formClienteBase.value)
             this.formClienteBase.value.cliente.celular = `${this.formClienteBase.value.cliente.celular}`
-            const clienteBase = this.formClienteBase.value as ClienteBase;
-            this.serviceRegister.Register(clienteBase).subscribe(
+            this.clienteBase = {
+                nombres: this.formClienteBase.value.cliente.nombres,
+                apellidos: this.formClienteBase.value.cliente.apellidos,
+                documento: this.formClienteBase.value.cliente.documento,
+                correo: this.formClienteBase.value.cliente.correo,
+                celular: this.formClienteBase.value.cliente.celular,
+                presupuestoMaximo: this.formClienteBase.value.cliente.presupuestoMaximo,
+                usuarios:[{
+                    usuario1: this.formClienteBase.value.usuario.usuario1,
+                    contrasenia: this.formClienteBase.value.usuario.contrasenia
+                }],
+                vehiculo:[{
+                    placa: this.formClienteBase.value.vehiculo.placa,
+                    marca: this.formClienteBase.value.vehiculo.marca,
+                    modelo: this.formClienteBase.value.vehiculo.modelo,
+                    color: this.formClienteBase.value.vehiculo.color
+                }]
+            };
+
+            const password = this.formClienteBase.value.usuario.contrasenia
+            console.log(this.clienteBase);
+            this.serviceRegister.RegisterClient(this.clienteBase, password).subscribe(
                 data=>{
                     if(data.body.result != null){
                         console.log('Redireccion')
@@ -99,27 +114,9 @@ export class Regiter implements OnInit {
         }
     }
 
-    // cargarImagen(event: Event): void {
-    //     const file = (event.target as HTMLInputElement).files?.[0];
-    //     if (file) {
-    //         const reader = new FileReader();
-    //         reader.onload = () => {
-    //             this.imagenBase64 = reader.result as string;
-    //             this.imagenPreview = reader.result;
-    //         };
-    //         reader.readAsDataURL(file);
-    //     }
-    // }
 
-    // enviarImagen(): void {
-    //     if (this.imagenBase64) {
-    //         console.log('Enviando imagen en base64:', this.imagenBase64);
-    //         // Aquí puedes hacer un POST al backend
-    //         // this.http.post('/api/imagen', { imagen: this.imagenBase64 }).subscribe(...)
-    //     } else {
-    //         console.warn('No hay imagen cargada');
-    //     }
-    // }
+
+    
     redirectToDashboard(): void {
         this.router.navigate(['/login'], { replaceUrl: true });
   }

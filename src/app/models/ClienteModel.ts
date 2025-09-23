@@ -1,11 +1,3 @@
-export interface ClienteBase{
-    cliente: ClienteModel;
-    usuario: UsuarioModel;
-    vehiculo: VehiculoModel;
-    mecanico: MecanicoModel;
-    citaServicio: CitaServicioModel;
-}
-
 export interface ClienteModel{
     nombres: string;
     apellidos: string;
@@ -13,6 +5,8 @@ export interface ClienteModel{
     correo: string;
     celular: string;
     presupuestoMaximo: string;
+    usuarios: UsuarioModel[];
+    vehiculo: VehiculoModel[];
 }
 
 export interface UsuarioModel{
@@ -24,22 +18,21 @@ export interface VehiculoModel{
     placa: string;
     marca: string;
     modelo: string;
-    año: string;
     color: string;
 }
 
-export interface MecanicoModel{
-    nombre: string;
-    apellidos: string;
-    especialidad: string;
-    estado: number;
-}
+// export interface MecanicoModel{
+//     nombre: string;
+//     apellidos: string;
+//     especialidad: string;
+//     estado: number;
+// }
 
-export interface CitaServicioModel{
-    fechaSolicitud: string;
-    fechaProgramada: string;
-    estado: number;
-}
+// export interface CitaServicioModel{
+//     fechaSolicitud: string;
+//     fechaProgramada: string;
+//     estado: number;
+// }
 
 // export interface FacturaModel{
 //     fechaEmision: string;

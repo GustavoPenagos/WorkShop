@@ -1,0 +1,37 @@
+<form [formGroup]="formCitaBase" (ngSubmit)="enviarDatos()">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <h1>Datos de la cita</h1>
+            <div class="tamano-fijo">
+                <label>Placa</label>
+                <select class="form-select form-select-sm" aria-label=".form-select-sm example"
+                 formControlName="placa">
+                    @for (item of placa; track $index) {
+                    <option value={{item.placa}}>{{item.placa}}</option>
+                    }
+                </select>
+                <label>Mecanico</label>
+                <select class="form-select form-select-sm" aria-label=".form-select-sm example"
+                 formControlName="mecanicoID">
+                    @for (item of mecanico; track $index) {
+                    <option value={{item.documento}}>{{item.nombre + item.apellidos}}</option>
+                    }
+                </select>
+                <label>fecha a Programar</label>
+                <input class="form-control" type="datetime-local" formControlName="fechaProgramada"
+                    class="form-control" />
+
+                <label>Estado</label>
+                <select class="form-select form-select-sm" aria-label=".form-select-sm example"
+                    formControlName="estado">
+                    @for(item of estado; track $index){
+                    <option value={{$index}}>{{item}}</option>
+                    }
+                </select>
+            </div>
+            <br />
+            <button class="btn btn-primary align-items-center" style="width: 400px;" type="submit"
+                [disabled]="formCitaBase.invalid">Enviar</button>
+        </div>
+    </div>
+</form>

@@ -1,20 +1,18 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ViewTable } from './views/view-table/view-table';
-import { Evaluacion } from './views/register/evaluacion/evaluacion';
-import { FotosVehiculo } from './views/register/fotos-vehiculo/fotos-vehiculo';
-import { Repuesto } from './views/register/repuesto/repuesto';
-import { RegisterMecan } from './views/register/register-mecan/register-mecan';
-import { RepuestoEvaluacion } from './views/register/repuesto-evaluacion/repuesto-evaluacion';
+import { MechanicRegister } from './views/register/mechanic-register/mechanic-register';
+import { RegisterCita } from './views/register/register-cita/register-cita';
+import { RegisterEvaluacion } from './views/register/register-evaluacion/register-evaluacion';
+import { RegisterRepuesto } from './views/register/register-repuesto/register-repuesto';
 
 @Component({
   selector: 'app-dashboard',
   imports: [
     ViewTable,
-    Evaluacion,
-    FotosVehiculo,
-    Repuesto,
-    RegisterMecan,
-    RepuestoEvaluacion
+    MechanicRegister,
+    RegisterCita,
+    RegisterEvaluacion,
+    RegisterRepuesto
   ],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']

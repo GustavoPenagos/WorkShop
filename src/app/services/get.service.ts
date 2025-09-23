@@ -10,26 +10,37 @@ import { Encryption } from '../encryption/encryption';
   providedIn: 'root'
 })
 export class GetService {
-  private apiUrl = 'https://localhost:7024/api/Consult/GetPlaca'; // Cambia por tu URL real
+  private apiUrl = 'https://localhost:7024/api/Consult'; // Cambia por tu URL real
   private key = "";
   data: Observable<Response>;
 
   constructor(
-    private http: HttpClient,
-    private router: Router,
-    private encryption: Encryption,
+    private http: HttpClient
   ) {
     this.data = {} as Observable<Response>;
   }
 
-  GetPlaca(): Observable<Response> {
-    const response = this.http.get<Response>(this.apiUrl).pipe(
+  GetClient() {
+    return this.ExcuteCommand('/GetCliente');
+  }
+  GetMechanic() {
+    return this.ExcuteCommand('/GetMecanico');
+  }
+  GetPlate() {
+    return this.ExcuteCommand('/GetPlaca');
+  }
+  GetCitaServicio() {
+    return this.ExcuteCommand('/GetCitaServicio');
+  }
+  GetRepuestoService() {
+    return this.ExcuteCommand('/GetProducto');
+  }
+
+
+  ExcuteCommand(complement: string): Observable<Response> {
+    const response = this.http.get<Response>(this.apiUrl + complement).pipe(
       tap(response => {
-        if (response.body.result != null) {
-          console.log(response.body.result);
-        } else {
-          console.log(response.msgRsHdr);
-        }
+
       }),
       catchError(error => {
         throw error;
@@ -37,6 +48,5 @@ export class GetService {
     ) as Observable<Response>;
     this.data = response
     return this.data;
-
   }
 }
